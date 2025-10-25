@@ -1,0 +1,70 @@
+<!doctype html>
+<html>
+<head>
+  <script>
+(function(){
+  if (location.protocol !== 'file:' && !document.querySelector('base')) {
+    var b = document.createElement('base'); b.href = '/';
+    document.head.insertBefore(b, document.head.firstChild);
+  }
+})();
+</script>
+  <meta charset="utf-8">
+  <title>8-Ball Challenge Rules</title>
+  <style>
+    body{font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial; margin:0; padding:12px; line-height:1.5}
+    h3{margin:0 0 8px 0}
+    ol{margin:0; padding-left:20px}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <h1>BilliardBoard</h1>
+  </header>
+  <h3>8-Ball Challenge Rules</h3>
+  <ol>
+    <li><strong>Eligibility</strong>
+      <ul>
+        <li>If no players are ranked yet, any two roster players may play the first seeding match.</li>
+        <li>A new (unranked) player may challenge one of the bottom two ranked players.</li>
+        <li>A ranked player may challenge up to two ranks above their current position.</li>
+      </ul>
+    </li>
+    <li><strong>Match Results (played to completion)</strong>
+      <ul>
+        <li>Winner: +3 points, +1 <em>Win (M)</em>, +1 match.</li>
+        <li>Loser: +1 point, +1 <em>Loss (M)</em>, +1 match.</li>
+        <li>After recording the result, the winner is moved immediately above the opponent they beat.</li>
+        <li>Ladder position is determined by challenge results, not point totals.</li>
+      </ul>
+    </li>
+    <li><strong>Forfeit</strong>
+      <ul>
+        <li>Winner: +1 point, +1 match, and +1 <em>Win (F)</em>.</li>
+        <li>Loser: +0 points, +1 match, and +1 <em>Loss (F)</em>.</li>
+        <li>Regular Wins/Losses (M) are <em>not</em> affected by forfeits.</li>
+        <li>After recording the result, the winner is moved immediately above the opponent they beat.</li>
+      </ul>
+    </li>
+    <li><strong>Point System Details</strong>
+      <ul>
+        <li><strong>How It Works:</strong> Players earn points based on match outcomes, but ladder position is determined by challenge results, not point totals.</li>
+        <li><strong>Ladder Movement:</strong> When you win a challenge, you move immediately above the player you defeated. Your new position is based on who you defeated, not your point total.</li>
+        <li><strong>Ranking System:</strong> Players are ranked by their position in the ladder (challenge-based ranking). Points are tracked for statistics but don't determine ladder position.</li>
+        <li><strong>Challenge Restrictions:</strong> Challenges can only be made against players within 2 ranks above you.</li>
+      </ul>
+    </li>
+    <li><strong>Ranking Display</strong>
+      <ul>
+        <li>Ranked players are listed first, in rank order (1, 2, 3, …).</li>
+        <li>Unranked players are listed below, sorted by last name then first name.</li>
+      </ul>
+    </li>
+    <li><strong>Admin Tools</strong>
+      <ul>
+        <li>Admins may move players, remove players, or reset a board if needed.</li>
+      </ul>
+    </li>
+  </ol>
+</body>
+</html>

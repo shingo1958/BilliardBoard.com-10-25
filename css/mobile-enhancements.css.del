@@ -1,0 +1,508 @@
+/**
+ * BilliardBoard Mobile Enhancements CSS
+ * Mobile-first responsive design with touch-friendly interactions
+ */
+
+/* ===== MOBILE-FIRST BASE STYLES ===== */
+@media (max-width: 768px) {
+  /* Touch-friendly button sizing */
+  .btn, .button, button {
+    min-height: 44px;
+    min-width: 44px;
+    padding: 12px 16px;
+    font-size: 16px; /* Prevents zoom on iOS */
+    border-radius: 8px;
+    touch-action: manipulation;
+  }
+
+  /* Touch-friendly form inputs */
+  input, select, textarea {
+    min-height: 44px;
+    font-size: 16px; /* Prevents zoom on iOS */
+    padding: 12px;
+    border-radius: 6px;
+    touch-action: manipulation;
+  }
+
+  /* Touch-friendly links */
+  a {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 12px;
+  }
+
+  /* Remove hover effects on touch devices */
+  button:hover, .btn:hover, a:hover {
+    transform: none;
+  }
+
+  /* Touch feedback */
+  button:active, .btn:active, a:active {
+    transform: scale(0.98);
+    transition: transform 0.1s ease;
+  }
+}
+
+/* ===== RESPONSIVE TABLES ===== */
+@media (max-width: 768px) {
+  .table-responsive {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+  }
+
+  .table-responsive table {
+    min-width: 600px;
+    margin: 0;
+  }
+
+  .table-responsive th,
+  .table-responsive td {
+    padding: 12px 8px;
+    white-space: nowrap;
+    border-bottom: 1px solid #eee;
+  }
+
+  /* Mobile table cards */
+  .mobile-card-view {
+    display: block;
+  }
+
+  .mobile-card-view .table-card {
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin-bottom: 12px;
+    padding: 16px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  }
+
+  .table-card .card-header {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+  }
+
+  .table-card .card-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    padding: 4px 0;
+  }
+
+  .table-card .card-label {
+    font-weight: 500;
+    color: #666;
+    min-width: 100px;
+  }
+
+  .table-card .card-value {
+    color: #333;
+    text-align: right;
+    flex: 1;
+  }
+
+  .table-card .card-actions {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+  }
+
+  .table-card .card-actions .btn {
+    flex: 1;
+    min-height: 40px;
+  }
+}
+
+/* ===== MOBILE NAVIGATION ===== */
+@media (max-width: 768px) {
+  /* Mobile menu toggle */
+  .mobile-menu-toggle {
+    display: block;
+    background: none;
+    border: none;
+    font-size: 24px;
+    padding: 12px;
+    cursor: pointer;
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Mobile navigation */
+  .mobile-nav {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 80%;
+    max-width: 300px;
+    height: 100vh;
+    background: white;
+    z-index: 1000;
+    transition: left 0.3s ease;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+  }
+
+  .mobile-nav.open {
+    left: 0;
+  }
+
+  .mobile-nav-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+
+  .mobile-nav-overlay.open {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .mobile-nav-header {
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .mobile-nav-close {
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  .mobile-nav-menu {
+    padding: 20px 0;
+  }
+
+  .mobile-nav-item {
+    display: block;
+    padding: 16px 20px;
+    color: #333;
+    text-decoration: none;
+    border-bottom: 1px solid #f0f0f0;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+  }
+
+  .mobile-nav-item:hover {
+    background: #f8f9fa;
+  }
+
+  .mobile-nav-item.active {
+    background: #007bff;
+    color: white;
+  }
+}
+
+/* ===== MOBILE MODALS ===== */
+@media (max-width: 768px) {
+  .modal {
+    margin: 0;
+    max-height: 100vh;
+    border-radius: 0;
+  }
+
+  .modal-content {
+    margin: 0;
+    width: 100%;
+    max-width: none;
+    height: 100vh;
+    border-radius: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .modal-header {
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    flex-shrink: 0;
+  }
+
+  .modal-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+  }
+
+  .modal-footer {
+    padding: 20px;
+    border-top: 1px solid #eee;
+    flex-shrink: 0;
+  }
+
+  .modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* ===== MOBILE FORMS ===== */
+@media (max-width: 768px) {
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #333;
+  }
+
+  .form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .form-row .form-group {
+    margin-bottom: 0;
+  }
+
+  /* Mobile-friendly select dropdowns */
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+    padding-right: 40px;
+  }
+}
+
+/* ===== MOBILE CARDS ===== */
+@media (max-width: 768px) {
+  .card {
+    margin-bottom: 16px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+
+  .card-header {
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .card-body {
+    padding: 20px;
+  }
+
+  .card-footer {
+    padding: 20px;
+    border-top: 1px solid #eee;
+    background: #f8f9fa;
+  }
+}
+
+/* ===== MOBILE BUTTONS ===== */
+@media (max-width: 768px) {
+  .btn-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .btn-group .btn {
+    width: 100%;
+    margin: 0;
+  }
+
+  .btn-group-horizontal {
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .btn-group-horizontal .btn {
+    flex: 1;
+  }
+
+  /* Full-width buttons on mobile */
+  .btn-mobile-full {
+    width: 100%;
+    margin-bottom: 12px;
+  }
+}
+
+/* ===== MOBILE TYPOGRAPHY ===== */
+@media (max-width: 768px) {
+  body {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  h1 {
+    font-size: 24px;
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    font-size: 20px;
+    margin-bottom: 14px;
+  }
+
+  h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+
+  p {
+    margin-bottom: 16px;
+  }
+
+  .text-small {
+    font-size: 14px;
+  }
+
+  .text-large {
+    font-size: 18px;
+  }
+}
+
+/* ===== MOBILE SPACING ===== */
+@media (max-width: 768px) {
+  .container {
+    padding: 16px;
+  }
+
+  .section {
+    margin-bottom: 24px;
+  }
+
+  .section-header {
+    margin-bottom: 16px;
+  }
+
+  /* Reduce margins on mobile */
+  .mb-mobile-0 { margin-bottom: 0; }
+  .mb-mobile-1 { margin-bottom: 8px; }
+  .mb-mobile-2 { margin-bottom: 16px; }
+  .mb-mobile-3 { margin-bottom: 24px; }
+
+  .mt-mobile-0 { margin-top: 0; }
+  .mt-mobile-1 { margin-top: 8px; }
+  .mt-mobile-2 { margin-top: 16px; }
+  .mt-mobile-3 { margin-top: 24px; }
+}
+
+/* ===== MOBILE UTILITIES ===== */
+@media (max-width: 768px) {
+  .mobile-hidden {
+    display: none !important;
+  }
+
+  .mobile-visible {
+    display: block !important;
+  }
+
+  .mobile-flex {
+    display: flex !important;
+  }
+
+  .mobile-flex-column {
+    flex-direction: column !important;
+  }
+
+  .mobile-text-center {
+    text-align: center !important;
+  }
+
+  .mobile-text-left {
+    text-align: left !important;
+  }
+
+  .mobile-full-width {
+    width: 100% !important;
+  }
+
+  .mobile-no-padding {
+    padding: 0 !important;
+  }
+
+  .mobile-no-margin {
+    margin: 0 !important;
+  }
+}
+
+/* ===== TOUCH GESTURES ===== */
+@media (max-width: 768px) {
+  .swipeable {
+    touch-action: pan-x;
+    user-select: none;
+  }
+
+  .swipeable .swipe-content {
+    transition: transform 0.3s ease;
+  }
+
+  .swipeable.swipe-left .swipe-content {
+    transform: translateX(-100%);
+  }
+
+  .swipeable.swipe-right .swipe-content {
+    transform: translateX(100%);
+  }
+
+  /* Pull to refresh */
+  .pull-to-refresh {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .pull-to-refresh-indicator {
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: top 0.3s ease;
+  }
+
+  .pull-to-refresh-indicator.active {
+    top: 20px;
+  }
+}
+
+/* ===== MOBILE PERFORMANCE ===== */
+@media (max-width: 768px) {
+  /* Optimize images for mobile */
+  img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  /* Reduce animations on mobile for better performance */
+  * {
+    animation-duration: 0.2s !important;
+    transition-duration: 0.2s !important;
+  }
+
+  /* Optimize scrolling */
+  .scroll-container {
+    -webkit-overflow-scrolling: touch;
+    overflow-scrolling: touch;
+  }
+}
+
+

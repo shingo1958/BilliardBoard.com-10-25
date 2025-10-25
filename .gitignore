@@ -1,0 +1,51 @@
+# BilliardBoard.com .gitignore
+# Prevents sensitive files from being committed to version control
+
+# Environment files (contains sensitive credentials)
+.env
+config/database.env
+*.env
+
+# Database backups
+database_backups/
+*.sql
+
+# Log files
+*.log
+logs/
+
+# Cache files
+cache/
+*.cache
+
+# Temporary files
+*.tmp
+*.temp
+
+# IDE files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Backup directories
+backup_and_rollback_files/
+api-backup-*/
+Billboard.com_previously/
+
+# Reports
+database_reports/
+reports/
+
+# Node modules (if using any)
+node_modules/
+
+# Composer (if using)
+vendor/
+
+# Sensitive configuration
+config/secure_config.php

@@ -1,0 +1,2354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BilliardBoard - Professional Pool Ladder Management System</title>
+    <meta name="description" content="Professional pool ladder management for venues, clubs, and serious players. Real-time rankings, automated challenges, and comprehensive tournament management.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎱</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Variables - Combining both color schemes */
+        :root {
+            /* Primary Colors - Using Viva Magenta with Blue accents */
+            --primary: #BE3455;
+            --primary-dark: #9D2A46;
+            --primary-light: #E55A7A;
+            --secondary: #2563eb;
+            --secondary-dark: #1d4ed8;
+            --secondary-light: #3b82f6;
+            
+            /* Accent Colors */
+            --teal: #4ECDC4;
+            --teal-dark: #3BA59E;
+            --teal-light: #7DD3CD;
+            --accent: #f59e0b;
+            --accent-light: #fbbf24;
+            
+            /* Neutral Colors */
+            --white: #ffffff;
+            --gray-50: #f8fafc;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-300: #cbd5e1;
+            --gray-400: #94a3b8;
+            --gray-500: #64748b;
+            --gray-600: #475569;
+            --gray-700: #334155;
+            --gray-800: #1e293b;
+            --gray-900: #0f172a;
+            
+            /* Status Colors */
+            --success: #10b981;
+            --warning: #f59e0b;
+            --error: #ef4444;
+            
+            /* Typography */
+            --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            
+            /* Spacing */
+            --space-1: 0.25rem;
+            --space-2: 0.5rem;
+            --space-3: 0.75rem;
+            --space-4: 1rem;
+            --space-6: 1.5rem;
+            --space-8: 2rem;
+            --space-12: 3rem;
+            --space-16: 4rem;
+            --space-20: 5rem;
+            --space-24: 6rem;
+            
+            /* Shadows */
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --shadow-primary: 0 10px 25px rgba(190, 52, 85, 0.25);
+            
+            /* Border Radius */
+            --radius-sm: 0.375rem;
+            --radius: 0.5rem;
+            --radius-md: 0.75rem;
+            --radius-lg: 1rem;
+            --radius-xl: 1.5rem;
+            
+            /* Transitions */
+            --transition: all 0.2s ease;
+            --transition-slow: all 0.3s ease;
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-family);
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--gray-700);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 700;
+            line-height: 1.2;
+            color: var(--gray-900);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--gray-200);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: var(--shadow-md);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 80px;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 24px;
+            color: var(--gray-900);
+            text-decoration: none;
+        }
+
+        .nav-logo {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: var(--gray-600);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 15px;
+            transition: var(--transition);
+            padding: 8px 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--gray-600);
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        .mobile-menu {
+            position: fixed;
+            top: 80px;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            border-bottom: 1px solid var(--gray-200);
+            padding: 24px;
+            transform: translateY(-100%);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-slow);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .mobile-menu.active {
+            transform: translateY(0);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-menu a {
+            display: block;
+            padding: 12px 0;
+            color: var(--gray-600);
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .mobile-menu-actions {
+            margin-top: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            transition: var(--transition);
+            border: 1px solid transparent;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-primary);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+            color: var(--white);
+            border-color: var(--secondary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--secondary-dark);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--gray-600);
+            border-color: var(--gray-300);
+        }
+
+        .btn-ghost:hover {
+            background: var(--gray-50);
+            color: var(--gray-900);
+        }
+
+        .btn-lg {
+            padding: 16px 32px;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .btn-hero {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            padding: 16px 32px;
+            font-size: 18px;
+            font-weight: 700;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-hero:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 140px 0 100px;
+            background: linear-gradient(135deg, var(--gray-50) 0%, var(--white) 100%);
+            position: relative;
+            overflow: hidden;
+            margin-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(190, 52, 85, 0.05) 0%, rgba(37, 99, 235, 0.05) 100%);
+            clip-path: polygon(20% 0%, 100% 0%, 100% 100%, 0% 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text {
+            max-width: 600px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: var(--white);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: var(--shadow-primary);
+        }
+
+        .badge-icon {
+            font-size: 16px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: var(--gray-900);
+        }
+
+        .hero-highlight {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray-600);
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 48px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--gray-500);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .dashboard-preview {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            box-shadow: var(--shadow-xl);
+            border: 1px solid var(--gray-200);
+            width: 100%;
+            max-width: 450px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .dashboard-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .dashboard-icon {
+            font-size: 20px;
+        }
+
+        .dashboard-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--success);
+            font-weight: 600;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--success);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .dashboard-stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: var(--gray-50);
+            padding: 16px;
+            border-radius: var(--radius-md);
+            text-align: center;
+            border: 1px solid var(--gray-100);
+        }
+
+        .stat-card-number {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 4px;
+        }
+
+        .stat-card-label {
+            font-size: 12px;
+            color: var(--gray-500);
+            text-transform: uppercase;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .leaderboard-preview {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .leaderboard-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            background: var(--white);
+            border: 1px solid var(--gray-100);
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+
+        .leaderboard-item:hover {
+            background: var(--gray-50);
+            border-color: var(--primary);
+            transform: translateX(4px);
+        }
+
+        .leaderboard-item.top {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+            border-color: var(--accent);
+        }
+
+        .leaderboard-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .leaderboard-rank {
+            font-weight: 700;
+            color: var(--primary);
+            min-width: 24px;
+            font-size: 16px;
+        }
+
+        .leaderboard-name {
+            font-weight: 600;
+            color: var(--gray-800);
+        }
+
+        .leaderboard-points {
+            font-weight: 600;
+            color: var(--gray-600);
+            font-size: 14px;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 100px 0;
+            background: var(--white);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-badge {
+            display: inline-flex;
+            align-items: center;
+            background: var(--gray-100);
+            color: var(--gray-700);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+            color: var(--gray-900);
+        }
+
+        .section-highlight {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 32px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--gray-200);
+            transition: var(--transition-slow);
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--teal-light), var(--teal));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            transition: var(--transition);
+            box-shadow: 0 4px 12px rgba(78, 205, 196, 0.3);
+        }
+
+        .feature-card:hover .feature-icon {
+            transform: scale(1.05) rotate(5deg);
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--gray-900);
+        }
+
+        .feature-description {
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+
+        /* Live Leaderboard Section */
+        .leaderboard-section {
+            padding: 100px 0;
+            background: var(--gray-50);
+        }
+
+        .leaderboard-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .leaderboard-filters {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            background: var(--white);
+            border: 1px solid var(--gray-200);
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            color: var(--gray-700);
+            font-size: 14px;
+        }
+
+        .filter-btn:hover {
+            background: var(--gray-50);
+            border-color: var(--gray-300);
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: var(--white);
+            border-color: var(--primary);
+        }
+
+        .leaderboard-content {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--gray-200);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+
+        .leaderboard-header {
+            display: grid;
+            grid-template-columns: 60px 1fr 100px 80px 120px;
+            align-items: center;
+            padding: 16px 24px;
+            background: var(--gray-50);
+            border-bottom: 1px solid var(--gray-200);
+            font-weight: 600;
+            color: var(--gray-600);
+            font-size: 14px;
+        }
+
+        .leaderboard-list {
+            max-height: 600px;
+            overflow-y: auto;
+        }
+
+        .leaderboard-row {
+            display: grid;
+            grid-template-columns: 60px 1fr 100px 80px 120px;
+            align-items: center;
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--gray-100);
+            transition: var(--transition);
+        }
+
+        .leaderboard-row:hover {
+            background: var(--gray-50);
+        }
+
+        .leaderboard-row.podium {
+            background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        }
+
+        .rank-number {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--gray-900);
+        }
+
+        .podium-icon {
+            margin-left: 8px;
+            font-size: 16px;
+        }
+
+        .player-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .player-name {
+            font-weight: 600;
+            color: var(--gray-900);
+            margin-bottom: 4px;
+        }
+
+        .player-ladder {
+            font-size: 12px;
+            color: var(--gray-500);
+        }
+
+        .points-value {
+            font-weight: 700;
+            font-size: 18px;
+            color: var(--primary);
+        }
+
+        .points-label {
+            font-size: 12px;
+            color: var(--gray-500);
+            margin-left: 4px;
+        }
+
+        .wins-losses {
+            font-weight: 600;
+            color: var(--gray-700);
+        }
+
+        .wins-separator {
+            margin: 0 4px;
+            color: var(--gray-400);
+        }
+
+        .ladder-badge {
+            background: var(--secondary);
+            color: var(--white);
+            padding: 4px 12px;
+            border-radius: var(--radius-sm);
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* Benefits Section */
+        .benefits {
+            padding: 100px 0;
+            background: var(--white);
+        }
+
+        .benefits-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .benefits-text h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: var(--gray-900);
+        }
+
+        .benefits-text p {
+            font-size: 1.125rem;
+            color: var(--gray-600);
+            margin-bottom: 32px;
+            line-height: 1.6;
+        }
+
+        .benefits-list {
+            list-style: none;
+            margin-bottom: 32px;
+        }
+
+        .benefits-list li {
+            padding: 12px 0;
+            display: flex;
+            align-items: center;
+            color: var(--gray-700);
+            font-weight: 500;
+        }
+
+        .benefits-list li::before {
+            content: "✓";
+            color: var(--success);
+            font-weight: bold;
+            margin-right: 16px;
+            font-size: 1.2rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        .benefits-visual {
+            position: relative;
+        }
+
+        .benefits-image {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--gray-200);
+        }
+
+        .chart-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .chart-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--gray-900);
+        }
+
+        .chart-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .chart-bar {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .bar-label {
+            min-width: 100px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--gray-700);
+        }
+
+        .bar-fill {
+            flex: 1;
+            height: 10px;
+            background: var(--gray-100);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .bar-progress {
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 5px;
+            transition: width 2s ease;
+        }
+
+        .bar-progress.teal {
+            background: linear-gradient(135deg, var(--teal-light), var(--teal));
+        }
+
+        .bar-value {
+            min-width: 45px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--primary);
+            text-align: right;
+        }
+
+        /* How It Works Section */
+        .how-it-works {
+            padding: 100px 0;
+            background: var(--gray-50);
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 48px;
+            margin-top: 48px;
+        }
+
+        .step-item {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--white);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .step-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--gray-900);
+        }
+
+        .step-description {
+            color: var(--gray-600);
+            line-height: 1.6;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            padding: 100px 0;
+            background: var(--white);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 32px;
+        }
+
+        .testimonial-card {
+            background: var(--white);
+            padding: 32px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--gray-200);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-slow);
+        }
+
+        .testimonial-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+            border-color: var(--primary);
+        }
+
+        .testimonial-content {
+            margin-bottom: 24px;
+        }
+
+        .testimonial-quote {
+            font-size: 1.125rem;
+            color: var(--gray-700);
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .author-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--teal-light), var(--teal));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 2px 8px rgba(78, 205, 196, 0.3);
+        }
+
+        .author-info h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--gray-900);
+            margin-bottom: 4px;
+        }
+
+        .author-info p {
+            font-size: 14px;
+            color: var(--gray-500);
+            margin: 0;
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 100px 0;
+            background: var(--gray-50);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .pricing-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            padding: 40px 32px;
+            border: 1px solid var(--gray-200);
+            transition: var(--transition-slow);
+            position: relative;
+            text-align: center;
+        }
+
+        .pricing-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-4px);
+        }
+
+        .pricing-card.featured {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-lg);
+            transform: scale(1.05);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary);
+            color: var(--white);
+            padding: 6px 16px;
+            border-radius: var(--radius);
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .pricing-header {
+            margin-bottom: 32px;
+        }
+
+        .pricing-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: var(--gray-900);
+        }
+
+        .pricing-price {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            gap: 4px;
+        }
+
+        .price-currency {
+            font-size: 1.25rem;
+            color: var(--gray-600);
+        }
+
+        .price-amount {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--gray-900);
+        }
+
+        .price-period {
+            font-size: 1.125rem;
+            color: var(--gray-600);
+        }
+
+        .pricing-features {
+            margin-bottom: 32px;
+        }
+
+        .feature-item {
+            padding: 12px 0;
+            color: var(--gray-600);
+            font-weight: 500;
+            border-bottom: 1px solid var(--gray-100);
+        }
+
+        .feature-item:last-child {
+            border-bottom: none;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 100px 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: var(--white);
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .cta-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: var(--white);
+        }
+
+        .cta-highlight {
+            color: var(--accent-light);
+        }
+
+        .cta-subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            line-height: 1.6;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+        }
+
+        .btn-white {
+            background: var(--white);
+            color: var(--primary);
+            border-color: var(--white);
+        }
+
+        .btn-white:hover {
+            background: var(--gray-100);
+            color: var(--primary-dark);
+        }
+
+        .cta-trust {
+            font-size: 14px;
+            opacity: 0.85;
+        }
+
+        /* Footer */
+        .footer {
+            background: linear-gradient(135deg, #2d2d2d 0%, #1a1a1a 100%);
+            color: var(--gray-400);
+            padding: 64px 0 32px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-brand {
+            max-width: 300px;
+        }
+
+        .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .footer-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--white);
+        }
+
+        .footer-description {
+            color: var(--gray-400);
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .footer-section h4 {
+            color: var(--white);
+            font-weight: 700;
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: var(--gray-400);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--gray-800);
+            border-radius: var(--radius);
+            color: var(--gray-400);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-link:hover {
+            background: var(--primary);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--gray-800);
+            padding-top: 32px;
+            text-align: center;
+        }
+
+        .copyright {
+            color: var(--gray-500);
+            font-size: 14px;
+        }
+
+        /* Loading States */
+        .loading-state {
+            text-align: center;
+            padding: 40px;
+            color: var(--gray-500);
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid var(--gray-200);
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 16px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .animate-fade-up {
+            opacity: 0;
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        .animate-slide-left {
+            opacity: 0;
+            animation: slideInLeft 0.6s ease-out forwards;
+        }
+
+        .animate-slide-right {
+            opacity: 0;
+            animation: slideInRight 0.6s ease-out forwards;
+        }
+
+        .animate-delay-1 { animation-delay: 0.1s; }
+        .animate-delay-2 { animation-delay: 0.2s; }
+        .animate-delay-3 { animation-delay: 0.3s; }
+        .animate-delay-4 { animation-delay: 0.4s; }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .hero {
+                padding: 100px 0 60px;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 48px;
+                text-align: center;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 16px;
+            }
+
+            .dashboard-stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .benefits-content {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+
+            .steps-container {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pricing-card.featured {
+                transform: none;
+            }
+
+            .leaderboard-header,
+            .leaderboard-row {
+                grid-template-columns: 50px 1fr 70px 60px 90px;
+                padding: 12px 16px;
+                font-size: 13px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 32px;
+                text-align: center;
+            }
+
+            .footer-brand {
+                max-width: 100%;
+            }
+
+            .social-links {
+                justify-content: center;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1rem;
+            }
+
+            .stat-number {
+                font-size: 2rem;
+            }
+
+            .feature-card,
+            .pricing-card,
+            .testimonial-card {
+                padding: 24px;
+            }
+
+            .leaderboard-header,
+            .leaderboard-row {
+                grid-template-columns: 40px 1fr 60px 50px 70px;
+                padding: 10px 12px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-brand">
+                <div class="nav-logo">🎱</div>
+                <span>BilliardBoard</span>
+            </a>
+            
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#leaderboard">Leaderboard</a>
+                <a href="#benefits">Benefits</a>
+                <a href="#pricing">Pricing</a>
+            </div>
+            
+            <div class="nav-actions">
+                <a href="#" class="btn btn-ghost">Sign In</a>
+                <a href="#" class="btn btn-primary">Get Started</a>
+            </div>
+            
+            <button class="mobile-menu-toggle">
+                <span>☰</span>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div class="mobile-menu">
+            <a href="#features">Features</a>
+            <a href="#leaderboard">Leaderboard</a>
+            <a href="#benefits">Benefits</a>
+            <a href="#pricing">Pricing</a>
+            <div class="mobile-menu-actions">
+                <a href="#" class="btn btn-ghost">Sign In</a>
+                <a href="#" class="btn btn-primary">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <div class="hero-badge animate-fade-up">
+                        <span class="badge-icon">🏆</span>
+                        <span>Professional Grade Management</span>
+                    </div>
+                    
+                    <h1 class="animate-slide-left">
+                        Run Professional Pool Ladders
+                        <span class="hero-highlight">Like a Pro</span>
+                    </h1>
+                    
+                    <p class="hero-subtitle animate-slide-left animate-delay-1">
+                        Complete 8-Ball Challenge Ladder management system for venues, clubs, and serious players. 
+                        Real-time rankings, automated challenges, and comprehensive tournament management.
+                    </p>
+                    
+                    <div class="hero-buttons animate-slide-left animate-delay-2">
+                        <a href="#" class="btn btn-hero">
+                            Start Your Ladder Free
+                        </a>
+                        <a href="#leaderboard" class="btn btn-outline btn-lg">
+                            View Live Rankings
+                        </a>
+                    </div>
+                    
+                    <div class="hero-stats animate-slide-left animate-delay-3">
+                        <div class="stat-item">
+                            <div class="stat-number" id="totalPlayers">247</div>
+                            <div class="stat-label">Active Players</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="totalLadders">38</div>
+                            <div class="stat-label">Active Ladders</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number" id="totalMatches">1,856</div>
+                            <div class="stat-label">Matches Played</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="hero-visual animate-slide-right">
+                    <div class="dashboard-preview">
+                        <div class="dashboard-header">
+                            <div class="dashboard-title">
+                                <span class="dashboard-icon">📊</span>
+                                Live Leaderboard
+                            </div>
+                            <div class="dashboard-status">
+                                <span class="status-dot"></span>
+                                Live
+                            </div>
+                        </div>
+                        
+                        <div class="dashboard-stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-card-number">24</div>
+                                <div class="stat-card-label">Players</div>
+                            </div>
+                            <div class="stat-card">
+                                <div class="stat-card-number">156</div>
+                                <div class="stat-card-label">Matches</div>
+                            </div>
+                        </div>
+                        
+                        <div class="leaderboard-preview">
+                            <div class="leaderboard-item top">
+                                <div class="leaderboard-info">
+                                    <div class="leaderboard-rank">1</div>
+                                    <div class="leaderboard-name">Sarah Johnson</div>
+                                </div>
+                                <div class="leaderboard-points">1,245 pts</div>
+                            </div>
+                            <div class="leaderboard-item">
+                                <div class="leaderboard-info">
+                                    <div class="leaderboard-rank">2</div>
+                                    <div class="leaderboard-name">Mike Chen</div>
+                                </div>
+                                <div class="leaderboard-points">1,189 pts</div>
+                            </div>
+                            <div class="leaderboard-item">
+                                <div class="leaderboard-info">
+                                    <div class="leaderboard-rank">3</div>
+                                    <div class="leaderboard-name">Alex Rodriguez</div>
+                                </div>
+                                <div class="leaderboard-points">1,156 pts</div>
+                            </div>
+                            <div class="leaderboard-item">
+                                <div class="leaderboard-info">
+                                    <div class="leaderboard-rank">4</div>
+                                    <div class="leaderboard-name">Emma Davis</div>
+                                </div>
+                                <div class="leaderboard-points">1,098 pts</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Core Features</div>
+                <h2 class="section-title">
+                    Everything You Need for
+                    <span class="section-highlight">Professional Pool Management</span>
+                </h2>
+                <p class="section-subtitle">
+                    Comprehensive tools designed specifically for professional billiards ladder management
+                </p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">Real-Time Rankings</h3>
+                    <p class="feature-description">
+                        Live leaderboards that update instantly. Track player performance, win streaks, and detailed statistics with automatic ranking calculations.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">⚔️</div>
+                    <h3 class="feature-title">Challenge System</h3>
+                    <p class="feature-description">
+                        Automated challenge requests with smart rules. Players can challenge opponents within their rank range with configurable challenge windows.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📅</div>
+                    <h3 class="feature-title">Match Scheduling</h3>
+                    <p class="feature-description">
+                        Built-in scheduling system with date/time management and automated notifications for upcoming matches and deadlines.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🏢</div>
+                    <h3 class="feature-title">Multi-Ladder Support</h3>
+                    <p class="feature-description">
+                        Run multiple ladders simultaneously. Separate divisions, skill levels, or formats all managed from one powerful platform.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3 class="feature-title">Player Management</h3>
+                    <p class="feature-description">
+                        Complete player registration and management. Track contact info, statistics, and ladder participation with role-based permissions.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3 class="feature-title">Mobile Optimized</h3>
+                    <p class="feature-description">
+                        Full-featured mobile experience. Players can check rankings, issue challenges, and report scores from anywhere, anytime.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Leaderboard Section -->
+    <section class="leaderboard-section" id="leaderboard">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Live Rankings</div>
+                <h2 class="section-title">
+                    Live Leaderboard
+                    <span class="section-highlight">See Who's on Top</span>
+                </h2>
+                <p class="section-subtitle">
+                    Real-time rankings from active ladders. Updated automatically as matches are completed.
+                </p>
+            </div>
+            
+            <div class="leaderboard-container">
+                <div class="leaderboard-filters">
+                    <button class="filter-btn active">All Ladders</button>
+                    <button class="filter-btn">Main Ladder</button>
+                    <button class="filter-btn">Beginner</button>
+                    <button class="filter-btn">Advanced</button>
+                </div>
+                
+                <div class="leaderboard-content">
+                    <div class="leaderboard-header">
+                        <div>Rank</div>
+                        <div>Player</div>
+                        <div>Points</div>
+                        <div>W/L</div>
+                        <div>Ladder</div>
+                    </div>
+                    
+                    <div class="leaderboard-list">
+                        <div class="leaderboard-row podium">
+                            <div class="rank-number">1<span class="podium-icon">🏆</span></div>
+                            <div class="player-info">
+                                <div class="player-name">Sarah Johnson</div>
+                                <div class="player-ladder">Main Ladder</div>
+                            </div>
+                            <div>
+                                <span class="points-value">1,245</span>
+                                <span class="points-label">pts</span>
+                            </div>
+                            <div class="wins-losses">
+                                <span>28</span><span class="wins-separator">/</span><span>5</span>
+                            </div>
+                            <div><span class="ladder-badge">Main</span></div>
+                        </div>
+                        
+                        <div class="leaderboard-row podium">
+                            <div class="rank-number">2<span class="podium-icon">🥈</span></div>
+                            <div class="player-info">
+                                <div class="player-name">Mike Chen</div>
+                                <div class="player-ladder">Main Ladder</div>
+                            </div>
+                            <div>
+                                <span class="points-value">1,189</span>
+                                <span class="points-label">pts</span>
+                            </div>
+                            <div class="wins-losses">
+                                <span>25</span><span class="wins-separator">/</span><span>7</span>
+                            </div>
+                            <div><span class="ladder-badge">Main</span></div>
+                        </div>
+                        
+                        <div class="leaderboard-row podium">
+                            <div class="rank-number">3<span class="podium-icon">🥉</span></div>
+                            <div class="player-info">
+                                <div class="player-name">Alex Rodriguez</div>
+                                <div class="player-ladder">Main Ladder</div>
+                            </div>
+                            <div>
+                                <span class="points-value">1,156</span>
+                                <span class="points-label">pts</span>
+                            </div>
+                            <div class="wins-losses">
+                                <span>24</span><span class="wins-separator">/</span><span>8</span>
+                            </div>
+                            <div><span class="ladder-badge">Main</span></div>
+                        </div>
+                        
+                        <div class="leaderboard-row">
+                            <div class="rank-number">4</div>
+                            <div class="player-info">
+                                <div class="player-name">Emma Davis</div>
+                                <div class="player-ladder">Main Ladder</div>
+                            </div>
+                            <div>
+                                <span class="points-value">1,098</span>
+                                <span class="points-label">pts</span>
+                            </div>
+                            <div class="wins-losses">
+                                <span>22</span><span class="wins-separator">/</span><span>9</span>
+                            </div>
+                            <div><span class="ladder-badge">Main</span></div>
+                        </div>
+                        
+                        <div class="leaderboard-row">
+                            <div class="rank-number">5</div>
+                            <div class="player-info">
+                                <div class="player-name">James Wilson</div>
+                                <div class="player-ladder">Advanced</div>
+                            </div>
+                            <div>
+                                <span class="points-value">1,045</span>
+                                <span class="points-label">pts</span>
+                            </div>
+                            <div class="wins-losses">
+                                <span>21</span><span class="wins-separator">/</span><span>10</span>
+                            </div>
+                            <div><span class="ladder-badge">Advanced</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits" id="benefits">
+        <div class="container">
+            <div class="benefits-content">
+                <div class="benefits-text">
+                    <div class="section-badge">Why Choose BilliardBoard</div>
+                    <h2>Built for <span class="section-highlight">Professional Excellence</span></h2>
+                    <p>Our platform combines cutting-edge technology with deep understanding of billiards culture to deliver unmatched management capabilities for venues and players.</p>
+                    <ul class="benefits-list">
+                        <li>Advanced ranking algorithms that ensure fair competition</li>
+                        <li>Automated challenge validation and rule enforcement</li>
+                        <li>Comprehensive match history and statistics tracking</li>
+                        <li>Multi-venue support with ladder-specific settings</li>
+                        <li>Professional-grade reporting and analytics</li>
+                        <li>Secure data management with export capabilities</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary btn-lg">Start Free Today</a>
+                </div>
+                <div class="benefits-visual">
+                    <div class="benefits-image">
+                        <div class="chart-header">
+                            <div class="chart-title">Performance Analytics</div>
+                        </div>
+                        <div class="chart-bars">
+                            <div class="chart-bar">
+                                <div class="bar-label">Accuracy</div>
+                                <div class="bar-fill">
+                                    <div class="bar-progress teal" style="width: 87%"></div>
+                                </div>
+                                <div class="bar-value">87%</div>
+                            </div>
+                            <div class="chart-bar">
+                                <div class="bar-label">Strategy</div>
+                                <div class="bar-fill">
+                                    <div class="bar-progress" style="width: 92%"></div>
+                                </div>
+                                <div class="bar-value">92%</div>
+                            </div>
+                            <div class="chart-bar">
+                                <div class="bar-label">Consistency</div>
+                                <div class="bar-fill">
+                                    <div class="bar-progress teal" style="width: 78%"></div>
+                                </div>
+                                <div class="bar-value">78%</div>
+                            </div>
+                            <div class="chart-bar">
+                                <div class="bar-label">Pressure Play</div>
+                                <div class="bar-fill">
+                                    <div class="bar-progress" style="width: 85%"></div>
+                                </div>
+                                <div class="bar-value">85%</div>
+                            </div>
+                            <div class="chart-bar">
+                                <div class="bar-label">Break Quality</div>
+                                <div class="bar-fill">
+                                    <div class="bar-progress teal" style="width: 90%"></div>
+                                </div>
+                                <div class="bar-value">90%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">How It Works</div>
+                <h2 class="section-title">
+                    Get Started in Minutes
+                    <span class="section-highlight">Simple & Powerful</span>
+                </h2>
+                <p class="section-subtitle">
+                    Get your pool ladder up and running in minutes with our streamlined process.
+                </p>
+            </div>
+            
+            <div class="steps-container">
+                <div class="step-item">
+                    <div class="step-number">1</div>
+                    <h3 class="step-title">Create Your Ladder</h3>
+                    <p class="step-description">
+                        Set up your ladder with custom rules, point systems, and challenge windows. Configure everything to match your venue's style and preferences.
+                    </p>
+                </div>
+                
+                <div class="step-item">
+                    <div class="step-number">2</div>
+                    <h3 class="step-title">Players Join & Register</h3>
+                    <p class="step-description">
+                        Players register with their contact information and are automatically added to the ladder with initial rankings based on your criteria.
+                    </p>
+                </div>
+                
+                <div class="step-item">
+                    <div class="step-number">3</div>
+                    <h3 class="step-title">Issue Challenges</h3>
+                    <p class="step-description">
+                        Players challenge opponents within their rank range. The system handles scheduling and tracks all challenge requests automatically.
+                    </p>
+                </div>
+                
+                <div class="step-item">
+                    <div class="step-number">4</div>
+                    <h3 class="step-title">Record & Track Matches</h3>
+                    <p class="step-description">
+                        After matches, results are recorded and rankings update automatically. Points, wins, and losses are calculated instantly with full history.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Success Stories</div>
+                <h2 class="section-title">
+                    Trusted by <span class="section-highlight">Professionals</span>
+                </h2>
+                <p class="section-subtitle">
+                    See what billiards professionals and venue managers are saying about BilliardBoard
+                </p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p class="testimonial-quote">"BilliardBoard has revolutionized how we manage our league. The professional features and clean interface make everything so much easier. Our players love it."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">JM</div>
+                        <div class="author-info">
+                            <h4>Jennifer Martinez</h4>
+                            <p>League Director, Metro Billiards Club</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p class="testimonial-quote">"The scheduling and ranking features are exactly what we needed. Our players love being able to track their progress in real-time and the challenge system is brilliant."</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">RT</div>
+                        <div class="author-info">
+                            <h4>Robert Thompson</h4>
+                            <p>Club Manager, Elite Pool Hall</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-content">
+                        <p class="testimonial-quote">"Finally, a system that understands billiards. The challenge system and match recording features are perfectly designed for our sport. Highly recommended!"</p>
+                    </div>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">LW</div>
+                        <div class="author-info">
+                            <h4>Lisa Wang</h4>
+                            <p>Tournament Organizer, City Championships</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section class="pricing" id="pricing">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-badge">Pricing Plans</div>
+                <h2 class="section-title">
+                    Simple Pricing
+                    <span class="section-highlight">For Every Venue</span>
+                </h2>
+                <p class="section-subtitle">
+                    Choose the plan that fits your needs. No hidden fees, no surprises.
+                </p>
+            </div>
+            
+            <div class="pricing-grid">
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3 class="pricing-title">Starter</h3>
+                        <div class="pricing-price">
+                            <span class="price-currency">$</span>
+                            <span class="price-amount">29</span>
+                            <span class="price-period">/month</span>
+                        </div>
+                    </div>
+                    <div class="pricing-features">
+                        <div class="feature-item">✓ Up to 50 players</div>
+                        <div class="feature-item">✓ 1 active ladder</div>
+                        <div class="feature-item">✓ Basic reporting</div>
+                        <div class="feature-item">✓ Email support</div>
+                        <div class="feature-item">✓ Mobile access</div>
+                    </div>
+                    <a href="#" class="btn btn-outline btn-lg">Get Started</a>
+                </div>
+                
+                <div class="pricing-card featured">
+                    <div class="pricing-badge">Most Popular</div>
+                    <div class="pricing-header">
+                        <h3 class="pricing-title">Professional</h3>
+                        <div class="pricing-price">
+                            <span class="price-currency">$</span>
+                            <span class="price-amount">79</span>
+                            <span class="price-period">/month</span>
+                        </div>
+                    </div>
+                    <div class="pricing-features">
+                        <div class="feature-item">✓ Up to 200 players</div>
+                        <div class="feature-item">✓ 5 active ladders</div>
+                        <div class="feature-item">✓ Advanced analytics</div>
+                        <div class="feature-item">✓ Priority support</div>
+                        <div class="feature-item">✓ Custom branding</div>
+                        <div class="feature-item">✓ Data export</div>
+                    </div>
+                    <a href="#" class="btn btn-primary btn-lg">Get Started</a>
+                </div>
+                
+                <div class="pricing-card">
+                    <div class="pricing-header">
+                        <h3 class="pricing-title">Enterprise</h3>
+                        <div class="pricing-price">
+                            <span class="price-currency">$</span>
+                            <span class="price-amount">199</span>
+                            <span class="price-period">/month</span>
+                        </div>
+                    </div>
+                    <div class="pricing-features">
+                        <div class="feature-item">✓ Unlimited players</div>
+                        <div class="feature-item">✓ Unlimited ladders</div>
+                        <div class="feature-item">✓ Full analytics suite</div>
+                        <div class="feature-item">✓ 24/7 support</div>
+                        <div class="feature-item">✓ API access</div>
+                        <div class="feature-item">✓ White label option</div>
+                    </div>
+                    <a href="#" class="btn btn-outline btn-lg">Contact Sales</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2 class="cta-title">
+                    Ready to Elevate Your
+                    <span class="cta-highlight">Pool Ladder Management?</span>
+                </h2>
+                <p class="cta-subtitle">
+                    Join hundreds of venues and clubs already using BilliardBoard to run professional pool competitions. Get started in seconds, no setup required.
+                </p>
+                <div class="cta-buttons">
+                    <a href="#" class="btn btn-white btn-lg">
+                        Start Free Trial
+                    </a>
+                    <a href="#features" class="btn btn-outline btn-lg">
+                        Learn More
+                    </a>
+                </div>
+                <div class="cta-trust">
+                    <p>14-day free trial • No credit card required • Setup assistance included</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">
+                        <span style="font-size: 28px;">🎱</span>
+                        <span class="footer-title">BilliardBoard</span>
+                    </div>
+                    <p class="footer-description">
+                        Professional-grade 8-Ball Challenge Ladder management system. Built for clubs, venues, and serious players who demand excellence.
+                    </p>
+                    <div class="social-links">
+                        <a href="#" class="social-link">𝕏</a>
+                        <a href="#" class="social-link">f</a>
+                        <a href="#" class="social-link">in</a>
+                        <a href="#" class="social-link">▶</a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Product</h4>
+                    <ul class="footer-links">
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#leaderboard">Leaderboard</a></li>
+                        <li><a href="#benefits">Benefits</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Getting Started</a></li>
+                        <li><a href="#">API Reference</a></li>
+                        <li><a href="#">Support Center</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Company</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="copyright">&copy; 2024 BilliardBoard. All rights reserved. Professional challenge ladder management.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const mobileToggle = document.querySelector('.mobile-menu-toggle');
+        const mobileMenu = document.querySelector('.mobile-menu');
+        
+        if (mobileToggle && mobileMenu) {
+            mobileToggle.addEventListener('click', () => {
+                mobileMenu.classList.toggle('active');
+                const icon = mobileToggle.querySelector('span');
+                icon.textContent = mobileMenu.classList.contains('active') ? '✕' : '☰';
+            });
+            
+            // Close mobile menu when clicking on links
+            const mobileLinks = mobileMenu.querySelectorAll('a');
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.remove('active');
+                    const icon = mobileToggle.querySelector('span');
+                    icon.textContent = '☰';
+                });
+            });
+            
+            // Close mobile menu when clicking outside
+            document.addEventListener('click', (e) => {
+                if (!mobileToggle.contains(e.target) && !mobileMenu.contains(e.target)) {
+                    mobileMenu.classList.remove('active');
+                    const icon = mobileToggle.querySelector('span');
+                    icon.textContent = '☰';
+                }
+            });
+        }
+
+        // Smooth scrolling for navigation links
+        const navLinks = document.querySelectorAll('a[href^="#"]');
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const targetId = link.getAttribute('href');
+                if (targetId === '#') return;
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Navbar scroll effect
+        let lastScroll = 0;
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            const currentScroll = window.pageYOffset;
+            
+            if (currentScroll > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+            
+            lastScroll = currentScroll;
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    if (!entry.target.style.animation || entry.target.style.animation === 'none') {
+                        if (entry.target.classList.contains('animate-slide-left')) {
+                            entry.target.style.animation = 'slideInLeft 0.6s ease-out forwards';
+                        } else if (entry.target.classList.contains('animate-slide-right')) {
+                            entry.target.style.animation = 'slideInRight 0.6s ease-out forwards';
+                        } else if (entry.target.classList.contains('animate-fade-up')) {
+                            entry.target.style.animation = 'fadeInUp 0.6s ease-out forwards';
+                        }
+                    }
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.animate-fade-up, .animate-slide-left, .animate-slide-right').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Animate numbers on scroll
+        function animateNumber(element, targetNumber) {
+            if (!element) return;
+            
+            const startNumber = 0;
+            const duration = 2000;
+            const startTime = performance.now();
+
+            const updateNumber = (currentTime) => {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+                const currentNumber = Math.floor(startNumber + (targetNumber - startNumber) * easeOutQuart);
+                
+                element.textContent = currentNumber.toLocaleString();
+
+                if (progress < 1) {
+                    requestAnimationFrame(updateNumber);
+                }
+            };
+
+            requestAnimationFrame(updateNumber);
+        }
+
+        // Observe stats for animation
+        const statsObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const statNumber = entry.target.querySelector('.stat-number');
+                    if (statNumber && !statNumber.dataset.animated) {
+                        const targetValue = parseInt(statNumber.textContent);
+                        animateNumber(statNumber, targetValue);
+                        statNumber.dataset.animated = 'true';
+                    }
+                    statsObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.hero-stats .stat-item').forEach(stat => {
+            statsObserver.observe(stat);
+        });
+
+        // Animate chart bars on scroll
+        const chartBars = document.querySelectorAll('.bar-progress');
+        const chartObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const bar = entry.target;
+                    const width = bar.style.width;
+                    bar.style.width = '0%';
+                    setTimeout(() => {
+                        bar.style.width = width;
+                    }, 300);
+                    chartObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        chartBars.forEach(bar => {
+            chartObserver.observe(bar);
+        });
+
+        // Filter buttons
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        filterButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+            });
+        });
+
+        // Enhanced hover effects for cards
+        document.querySelectorAll('.feature-card, .pricing-card, .testimonial-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transition = 'all 0.3s ease';
+            });
+        });
+
+        // Button hover effects
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('mouseenter', function() {
+                this.style.transition = 'all 0.2s ease';
+            });
+        });
+
+        // Console welcome message
+        console.log('%c🎱 Welcome to BilliardBoard!', 'color: #BE3455; font-size: 20px; font-weight: bold;');
+        console.log('%cProfessional Pool Ladder Management', 'color: #64748b; font-size: 14px;');
+    </script>
+</body>
+</html>
+                
